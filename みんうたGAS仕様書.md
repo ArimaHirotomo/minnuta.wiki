@@ -63,15 +63,15 @@ D列 (4列目): 処理ステータス（未処理は空欄。処理後に「完�
 
 処理フロー:
 
-E1セルからプレイリストIDを抽出。
+1. E1セルからプレイリストIDを抽出。
 
-A列の動画URLがあり、かつD列（ステータス）が空欄の行を対象とする。
+2. A列の動画URLがあり、かつD列（ステータス）が空欄の行を対象とする。
 
-対象URLに改行が含まれる場合はスキップする（lbBreakの処理待ちとするため）。
+3. 対象URLに改行が含まれる場合はスキップする（lbBreakの処理待ちとするため）。
 
-URLから動画IDを抽出し、addPlaylist()を呼び出してYouTubeに追加。
+4. URLから動画IDを抽出し、addPlaylist()を呼び出してYouTubeに追加。
 
-結果に応じてD列に「完了」またはエラーメッセージを書き込む。
+5. 結果に応じてD列に「完了」またはエラーメッセージを書き込む。
 
 #### addPlaylist(videoId, playlistId)
 
@@ -93,9 +93,8 @@ URLから動画IDを抽出し、addPlaylist()を呼び出してYouTubeに追加�
 
 処理フロー:
 
-deleteRowsFromSecond() を呼び出し、古いデータをクリアする。
-
-createMonthlyPlaylist() を呼び出し、新しいプレイリストを作成する。
+1. deleteRowsFromSecond() を呼び出し、古いデータをクリアする。
+2. createMonthlyPlaylist() を呼び出し、新しいプレイリストを作成する。
 
 #### createMonthlyPlaylist()
 
@@ -103,11 +102,9 @@ createMonthlyPlaylist() を呼び出し、新しいプレイリストを作成�
 
 処理フロー:
 
-現在の年月から SMA_yyyy年mm月 というタイトルを生成。
-
-YouTube APIで「限定公開（unlisted）」のプレイリストを新規作成。
-
-生成されたプレイリストURLをE1セルに上書きする。
+1.現在の年月から SMA_yyyy年mm月 というタイトルを生成。
+2.YouTube APIで「限定公開（unlisted）」のプレイリストを新規作成。
+3.生成されたプレイリストURLをE1セルに上書きする。
 
 #### deleteRowsFromSecond()
 
